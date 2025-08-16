@@ -1,0 +1,16 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+/* 1. 建一个“跑道”——相对定位容器占满视口 */
+.track{
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-color: aqua;
+}
+
+.runner{
+  position: absolute;
+}

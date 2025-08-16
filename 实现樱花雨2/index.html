@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sakura</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body style="overflow: hidden">
+    <div class="track"></div>
+    <script>
+      const track = document.querySelector(".track");
+
+      // 生成随机数
+      function getRandomNumber(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      // 生成樱花，向左下飘落
+      function createSakura() {
+        const sakura = document.createElement("img");
+        sakura.src = "./figures/sakura.png"; // 替换为你的樱花图片路径
+        sakura.alt = "sakura";
+        sakura.className = "runner";
+
+        // 随机樱花的初始位置
+        let rightPx, topPx;
+        do {
+          // 生成随机值
+          const rightVw = getRandomNumber(-30, 90); // vw 值
+          const topVh = getRandomNumber(-20, 50); // vh 值
+
+          // 赋值到样式
+          sakura.style.right = `${rightVw}vw`;
+          sakura.style.top = `-${topVh}vh`;
+
+          rightPx = rightVw; // 1vw = 1% 宽度
+          topPx = topVh; // 1vh = 1% 高度
+        } while (rightPx > 0 && topPx > 0);
+
+        console.log(sakura.style.right, sakura.style.top);
+
+        // 随机樱花的大小
+        sakura.style.height = `${getRandomNumber(10, 30)}px`;
+        sakura.style.width = `${
+          (parseInt(sakura.style.height) * 1267) / 1100
+        }px`;
+        track.appendChild(sakura);
+
+        // 随机樱花的运动轨迹
+        requestAnimationFrame(() => {
+          sakura.style.transition = `transform ${getRandomNumber(
+            10,
+            15
+          )}s linear`;
+          sakura.style.transform = `translate(${getRandomNumber(
+            -160,
+            -110
+          )}vw, ${getRandomNumber(110, 160)}vh) rotate(${getRandomNumber(
+            -360,
+            720
+          )}deg)`;
+        });
+
+        sakura.addEventListener("transitionend", () => {
+          sakura.remove();
+        });
+      }
+
+      setInterval(createSakura, 150);
+    </script>
+  </body>
+</html>
